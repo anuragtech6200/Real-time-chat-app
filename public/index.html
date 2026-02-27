@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task-04 | Real-time Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="pill pill-task">TASK-04</div>
+        <div>
+          <h1>Real-time Chat App</h1>
+          <p class="subtitle">
+            Open this page in two browser tabs to verify real-time communication.
+          </p>
+        </div>
+      </header>
+
+      <main class="chat-layout">
+        <section class="panel panel-left">
+          <h2>Your Details</h2>
+          <form id="join-form" class="join-form">
+            <label for="username">Display name</label>
+            <input
+              id="username"
+              type="text"
+              maxlength="30"
+              placeholder="e.g. Tab A"
+              required
+            />
+            <button type="submit">Join Chat</button>
+          </form>
+
+          <div class="hint">
+            <p><strong>How to test:</strong></p>
+            <ol>
+              <li>Start the server.</li>
+              <li>Open <code>http://localhost:3000</code> in two tabs.</li>
+              <li>Join with different names in each tab.</li>
+              <li>Send messages and watch them appear instantly.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="panel panel-right">
+          <div class="chat-window" id="chat-window">
+            <ul id="messages"></ul>
+          </div>
+
+          <form id="message-form" class="message-form">
+            <input
+              id="message-input"
+              type="text"
+              placeholder="Type a message..."
+              autocomplete="off"
+              maxlength="500"
+              disabled
+            />
+            <button type="submit" disabled>Send</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+  </html>
+
